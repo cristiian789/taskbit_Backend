@@ -1,6 +1,6 @@
-package alert;
+package com.taskbit.backend.alert;
 
-import task.Task;
+import com.taskbit.backend.task.Task;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,6 +26,7 @@ public class Alert {
     private OffsetDateTime scheduledFor;
 
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private String status = "activa"; // 'activa','desactivada','ejecutada'
 
     @Column(name = "created_at")

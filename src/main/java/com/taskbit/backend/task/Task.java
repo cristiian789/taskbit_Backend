@@ -1,6 +1,6 @@
-package task;
+package com.taskbit.backend.task;
 
-import user.AppUser;
+import com.taskbit.backend.user.AppUser;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -38,6 +38,7 @@ public class Task {
     private String course;
 
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private String status = "Pendiente";
 
     @Column(name = "created_at")

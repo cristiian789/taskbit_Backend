@@ -1,11 +1,12 @@
-package user;
+package com.taskbit.backend.user;
 
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
 
-@Entity @Table(name = "app_user")
+@Entity 
+@Table(name = "app_user")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class AppUser {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,6 +22,7 @@ public class AppUser {
     private String passwordHash;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean enabled = true;
 
     @Column(name = "created_at")
